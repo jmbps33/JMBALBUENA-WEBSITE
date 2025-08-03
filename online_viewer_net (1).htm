@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DONATO WEBPAGE</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&display=swap');
+        .bucklane-script {
+            font-family: 'Dancing Script', cursive;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-image: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .header-bg {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.5)), url('D:/New folder/JORENZ_MELO_BALBUENA_Logo.png');
+            background-size: cover;
+            background-position: center;
+        }
+        .footer-bg {
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.6)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300"><rect width="1200" height="300" fill="%23333"/></svg>');
+            background-size: cover;
+        }
+        .cart-count {
+            animation: bounce 0.5s ease-in-out;
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header-bg text-white py-6">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center mb-4">
+                <div class="flex items-center space-x-4">
+                    <img src="D:\New folder/DONATO WEBPAGE.png" alt="Donato Webpage Logo" class="w-12 h-12 rounded-full object-cover border-2 border-white shadow-lg">
+                    <h1 class="text-3xl font-bold">DONATO WEBPAGE</h1>
+                </div>
+                <div class="text-right">
+                    <div class="text-sm opacity-90">Philippines Standard Time (PST)</div>
+                    <div id="current-time" class="text-lg font-semibold"></div>
+                </div>
+            </div>
+            
+            <!-- Search Bar -->
+            <div class="flex justify-center mb-6">
+                <div class="relative w-full max-w-md">
+                    <input type="text" id="searchInput" placeholder="Search services..." class="w-full px-4 py-3 pr-12 rounded-lg text-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-400">
+                    <button class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-600 hover:text-blue-600">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <nav class="flex justify-center space-x-6">
+                <button onclick="showSection('jmb')" class="nav-btn px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 transition-colors">JMB Printing Services</button>
+                <button onclick="showSection('studio')" class="nav-btn px-4 py-2 rounded-lg bg-purple-600 hover:bg-purple-700 transition-colors">Studio Production</button>
+                <button onclick="showSection('gallery')" class="nav-btn px-4 py-2 rounded-lg bg-pink-600 hover:bg-pink-700 transition-colors">Gallery</button>
+                <button onclick="showSection('calendar')" class="nav-btn px-4 py-2 rounded-lg bg-green-600 hover:bg-green-700 transition-colors">Calendar</button>
+                <button onclick="showCart()" class="nav-btn px-4 py-2 rounded-lg bg-orange-600 hover:bg-orange-700 transition-colors relative">
+                    Cart (<span id="cart-count">0</span>)
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- JMB Printing Services Section -->
+        <section id="jmb-section" class="section-content bg-white rounded-lg shadow-lg p-8 mb-8">
+            <div class="text-center mb-8">
+                <img src="D:\New folder/Colorful Printing and Digital Shop Logo.jpg" alt="JMB Printing Services Logo" class="w-20 h-20 rounded-full object-cover mx-auto mb-4 border-4 border-blue-600 shadow-lg">
+                <h2 class="text-4xl font-bold text-gray-800 mb-2">JMB PRINTING SERVICES</h2>
+                <p class="text-xl text-gray-600 italic">High Quality Prints</p>
+            </div>
+
+            <!-- Admin Profile -->
+            <div class="bg-gray-50 rounded-lg p-6 mb-8">
+                <h3 class="text-2xl font-semibold mb-4">Admin Profile</h3>
+                <div class="flex items-center space-x-6">
+                    <div class="w-24 h-24 bg-gradient-to-br from-blue-400 to-purple-600 rounded-full flex items-center justify-center">
+                        <span class="text-2xl font-bold text-white">JMB</span>
+                    </div>
+                    <div>
+                        <h4 class="bucklane-script text-3xl text-gray-800 mb-2">Jorenz Melo Balbuena</h4>
+                        <div class="bucklane-script text-lg text-gray-600 italic">Digital Signature</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Information -->
+            <div class="grid md:grid-cols-2 gap-8 mb-8">
+                <div class="bg-blue-50 rounded-lg p-6">
+                    <h3 class="text-xl font-semibold mb-4 text-blue-800">Contact Information</h3>
+                    <div class="space-y-3">
+                        <div class="flex items-center space-x-3">
+                            <span class="text-blue-600">📱</span>
+                            <span>09931109148</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <span class="text-blue-600">✉️</span>
+                            <span>jmbprintingservices12@gmail.com</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <span class="text-blue-600">📍</span>
+                            <span>Hi-way, Balitoc, Calatagan, Batangas, 4215</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <span class="text-blue-600">📘</span>
+                            <a href="https://web.facebook.com/profile.php?id=" target="_blank" class="text-blue-600 hover:underline">JMB Printing Services Facebook</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-green-50 rounded-lg p-6">
+                    <h3 class="text-xl font-semibold mb-4 text-green-800">Mission & Vision</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <h4 class="font-semibold text-green-700">Mission</h4>
+                            <p class="text-sm text-gray-700">To provide high-quality printing services that exceed customer expectations while maintaining affordable prices and excellent customer service.</p>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-green-700">Vision</h4>
+                            <p class="text-sm text-gray-700">To be the leading printing service provider in Batangas, known for quality, reliability, and innovation.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Services & Pricing -->
+            <div class="mb-8">
+                <h3 class="text-2xl font-semibold mb-6 text-center">Services & Pricing</h3>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- ID Services -->
+                    <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-lg p-6">
+                        <h4 class="text-lg font-semibold mb-4 text-blue-800">ID Services</h4>
+                        <div class="space-y-2">
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm">ID RUSH 1</span>
+                                <div class="flex items-center space-x-2">
+                                    <span class="font-semibold">₱40</span>
+                                    <button onclick="addToCart('ID RUSH 1', 40)" class="bg-blue-600 text-white px-2 py-1 rounded text-xs hover:bg-blue-700">Add</button>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm">ID RUSH 2</span>
+                                <div class="flex items-center space-x-2">
+                                    <span class="font-semibold">₱50</span>
+                                    <button onclick="addToCart('ID RUSH 2', 50)" class="bg-blue-600 text-white px-2 py-1 rounded text-xs hover:bg-blue-700">Add</button>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm">ID RUSH 3-8</span>
+                                <div class="flex items-center space-x-2">
+                                    <span class="font-semibold">₱55-65</span>
+                                    <button onclick="addToCart('ID RUSH 3-8', 60)" class="bg-blue-600 text-white px-2 py-1 rounded text-xs hover:bg-blue-700">Add</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Photo Print Services -->
+                    <div class="bg-gradient-to-br from-purple-50 to-purple-100 rounded-lg p-6">
+                        <h4 class="text-lg font-semibold mb-4 text-purple-800">Photo Print</h4>
+                        <div class="space-y-2">
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm">PHOTO PRINT 1-2</span>
+                                <div class="flex items-center space-x-2">
+                                    <span class="font-semibold">₱70</span>
+                                    <button onclick="addToCart('PHOTO PRINT 1-2', 70)" class="bg-purple-600 text-white px-2 py-1 rounded text-xs hover:bg-purple-700">Add</button>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm">PHOTO PRINT 3-7</span>
+                                <div class="flex items-center space-x-2">
+                                    <span class="font-semibold">₱75-90</span>
+                                    <button onclick="addToCart('PHOTO PRINT 3-7', 82)" class="bg-purple-600 text-white px-2 py-1 rounded text-xs hover:bg-purple-700">Add</button>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm">PHOTO PRINT 8-9</span>
+                                <div class="flex items-center space-x-2">
+                                    <span class="font-semibold">₱60-90</span>
+                                    <button onclick="addToCart('PHOTO PRINT 8-9', 75)" class="bg-purple-600 text-white px-2 py-1 rounded text-xs hover:bg-purple-700">Add</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Document Services -->
+                    <div class="bg-gradient-to-br from-green-50 to-green-100 rounded-lg p-6">
+                        <h4 class="text-lg font-semibold mb-4 text-green-800">Document Services</h4>
+                        <div class="space-y-2">
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm">A4 Colored</span>
+                                <div class="flex items-center space-x-2">
+                                    <span class="font-semibold">₱7</span>
+                                    <button onclick="addToCart('A4 Colored', 7)" class="bg-green-600 text-white px-2 py-1 rounded text-xs hover:bg-green-700">Add</button>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm">A4 B&W</span>
+                                <div class="flex items-center space-x-2">
+                                    <span class="font-semibold">₱6</span>
+                                    <button onclick="addToCart('A4 B&W', 6)" class="bg-green-600 text-white px-2 py-1 rounded text-xs hover:bg-green-700">Add</button>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm">Laminate</span>
+                                <div class="flex items-center space-x-2">
+                                    <span class="font-semibold">₱35</span>
+                                    <button onclick="addToCart('Laminate', 35)" class="bg-green-600 text-white px-2 py-1 rounded text-xs hover:bg-green-700">Add</button>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm">Bookbinding</span>
+                                <div class="flex items-center space-x-2">
+                                    <span class="font-semibold">₱100</span>
+                                    <button onclick="addToCart('Bookbinding', 100)" class="bg-green-600 text-white px-2 py-1 rounded text-xs hover:bg-green-700">Add</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Partners -->
+            <div class="bg-gray-50 rounded-lg p-6 mb-8">
+                <h3 class="text-xl font-semibold mb-4 text-center">Payment Partners</h3>
+                <div class="flex justify-center space-x-8">
+                    <div class="flex items-center space-x-2">
+                        <div class="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center">
+                            <span class="text-white font-bold text-sm">GCash</span>
+                        </div>
+                        <span class="font-semibold">GCash</span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <div class="w-12 h-12 bg-red-600 rounded-lg flex items-center justify-center">
+                            <span class="text-white font-bold text-sm">BPI</span>
+                        </div>
+                        <span class="font-semibold">BPI</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Business Registration -->
+            <div class="bg-yellow-50 rounded-lg p-6 mb-8">
+                <h3 class="text-xl font-semibold mb-4 text-yellow-800">Business Registration</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-yellow-600 rounded-lg flex items-center justify-center mx-auto mb-2">
+                            <span class="text-white font-bold text-xs">DTI</span>
+                        </div>
+                        <span class="text-sm font-semibold">DTI Registered</span>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-yellow-600 rounded-lg flex items-center justify-center mx-auto mb-2">
+                            <span class="text-white font-bold text-xs">BIR</span>
+                        </div>
+                        <span class="text-sm font-semibold">BIR Registered</span>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-yellow-600 rounded-lg flex items-center justify-center mx-auto mb-2">
+                            <span class="text-white font-bold text-xs">BGY</span>
+                        </div>
+                        <span class="text-sm font-semibold">Barangay Permit</span>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-yellow-600 rounded-lg flex items-center justify-center mx-auto mb-2">
+                            <span class="text-white font-bold text-xs">BP</span>
+                        </div>
+                        <span class="text-sm font-semibold">Business Permit</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Location Map -->
+            <div class="bg-gray-100 rounded-lg p-6 mb-8">
+                <h3 class="text-xl font-semibold mb-4">Location</h3>
+                <div class="bg-gray-300 h-64 rounded-lg flex items-center justify-center">
+                    <div class="text-center">
+                        <div class="text-4xl mb-2">📍</div>
+                        <p class="font-semibold">Hi-way, Balitoc, Calatagan, Batangas, 4215</p>
+                        <p class="text-sm text-gray-600 mt-2">Interactive map would be integrated here</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Studio Production Section -->
+        <section id="studio-section" class="section-content bg-white rounded-lg shadow-lg p-8 mb-8 hidden">
+            <div class="text-center mb-8">
+                <img src="D:\New folder/ChatGPT Image Aug 2, 2025, 11_10_22 AM.png" alt="Studio Production Logo" class="w-20 h-20 rounded-full object-cover mx-auto mb-4 border-4 border-purple-600 shadow-lg">
+                <h2 class="text-4xl font-bold text-gray-800 mb-2">JORENZ MELO BALBUENA STUDIO PRODUCTION</h2>
+                <p class="text-xl text-gray-600 italic">Creative Visual Solutions</p>
+            </div>
+
+            <!-- Contact Information -->
+            <div class="grid md:grid-cols-2 gap-8 mb-8">
+                <div class="bg-purple-50 rounded-lg p-6">
+                    <h3 class="text-xl font-semibold mb-4 text-purple-800">Contact & Services</h3>
+                    <div class="mb-4">
+                        <div class="flex items-center space-x-3 mb-2">
+                            <span class="text-purple-600">📱</span>
+                            <span>09931109148</span>
+                        </div>
+                        <div class="flex items-center space-x-3 mb-4">
+                            <span class="text-purple-600">📘</span>
+                            <a href="https://web.facebook.com/profile.php?id=" target="_blank" class="text-purple-600 hover:underline">Studio Production Facebook</a>
+                        </div>
+                    </div>
+                    <h4 class="text-lg font-semibold mb-3 text-purple-700">Studio Services</h4>
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center">
+                            <span>Portrait Photography</span>
+                            <div class="flex items-center space-x-2">
+                                <span class="font-semibold">₱1,500</span>
+                                <button onclick="addToCart('Portrait Photography', 1500)" class="bg-purple-600 text-white px-2 py-1 rounded text-xs hover:bg-purple-700">Add</button>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span>Event Photography</span>
+                            <div class="flex items-center space-x-2">
+                                <span class="font-semibold">₱3,000</span>
+                                <button onclick="addToCart('Event Photography', 3000)" class="bg-purple-600 text-white px-2 py-1 rounded text-xs hover:bg-purple-700">Add</button>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span>Wedding Photography</span>
+                            <div class="flex items-center space-x-2">
+                                <span class="font-semibold">₱12,000</span>
+                                <button onclick="addToCart('Wedding Photography', 12000)" class="bg-purple-600 text-white px-2 py-1 rounded text-xs hover:bg-purple-700">Add</button>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span>Video Production</span>
+                            <div class="flex items-center space-x-2">
+                                <span class="font-semibold">₱5,000</span>
+                                <button onclick="addToCart('Video Production', 5000)" class="bg-purple-600 text-white px-2 py-1 rounded text-xs hover:bg-purple-700">Add</button>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span>Corporate Video</span>
+                            <div class="flex items-center space-x-2">
+                                <span class="font-semibold">₱18,000</span>
+                                <button onclick="addToCart('Corporate Video', 18000)" class="bg-purple-600 text-white px-2 py-1 rounded text-xs hover:bg-purple-700">Add</button>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span>Graphic Design</span>
+                            <div class="flex items-center space-x-2">
+                                <span class="font-semibold">₱800</span>
+                                <button onclick="addToCart('Graphic Design', 800)" class="bg-purple-600 text-white px-2 py-1 rounded text-xs hover:bg-purple-700">Add</button>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span>Print Design Package</span>
+                            <div class="flex items-center space-x-2">
+                                <span class="font-semibold">₱4,500</span>
+                                <button onclick="addToCart('Print Design Package', 4500)" class="bg-purple-600 text-white px-2 py-1 rounded text-xs hover:bg-purple-700">Add</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-pink-50 rounded-lg p-6">
+                    <h3 class="text-xl font-semibold mb-4 text-pink-800">Gallery</h3>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-gradient-to-br from-purple-400 to-pink-400 h-24 rounded-lg flex items-center justify-center">
+                            <span class="text-white font-semibold">Sample 1</span>
+                        </div>
+                        <div class="bg-gradient-to-br from-blue-400 to-purple-400 h-24 rounded-lg flex items-center justify-center">
+                            <span class="text-white font-semibold">Sample 2</span>
+                        </div>
+                        <div class="bg-gradient-to-br from-green-400 to-blue-400 h-24 rounded-lg flex items-center justify-center">
+                            <span class="text-white font-semibold">Sample 3</span>
+                        </div>
+                        <div class="bg-gradient-to-br from-yellow-400 to-orange-400 h-24 rounded-lg flex items-center justify-center">
+                            <span class="text-white font-semibold">Sample 4</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section id="gallery-section" class="section-content bg-white rounded-lg shadow-lg p-8 mb-8 hidden">
+            <div class="text-center mb-8">
+                <h2 class="text-4xl font-bold text-gray-800 mb-2">GALLERY</h2>
+                <p class="text-xl text-gray-600 italic">Showcase of Our Work</p>
+            </div>
+
+            <!-- Gallery Categories -->
+            <div class="flex justify-center space-x-4 mb-8">
+                <button onclick="filterGallery('all')" class="gallery-filter-btn px-4 py-2 rounded-lg bg-pink-600 text-white hover:bg-pink-700 transition-colors" data-category="all">All</button>
+                <button onclick="filterGallery('printing')" class="gallery-filter-btn px-4 py-2 rounded-lg bg-gray-200 text-gray-700 hover:bg-gray-300 transition-colors" data-category="printing">Printing</button>
+                <button onclick="filterGallery('photography')" class="gallery-filter-btn px-4 py-2 rounded-lg bg-gray-200 text-gray-700 hover:bg-gray-300 transition-colors" data-category="photography">Photography</button>
+                <button onclick="filterGallery('design')" class="gallery-filter-btn px-4 py-2 rounded-lg bg-gray-200 text-gray-700 hover:bg-gray-300 transition-colors" data-category="design">Design</button>
+                <button onclick="filterGallery('events')" class="gallery-filter-btn px-4 py-2 rounded-lg bg-gray-200 text-gray-700 hover:bg-gray-300 transition-colors" data-category="events">Events</button>
+            </div>
+
+            <!-- Gallery Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="gallery-grid">
+                <!-- Printing Samples -->
+                <div class="gallery-item bg-gradient-to-br from-blue-100 to-blue-200 rounded-lg p-6 cursor-pointer hover:shadow-lg transition-shadow" data-category="printing" onclick="openModal('ID Cards & Certificates', 'High-quality ID printing with professional finish and durable materials.')">
+                    <div class="bg-gradient-to-br from-blue-400 to-blue-600 h-48 rounded-lg flex items-center justify-center mb-4">
+                        <div class="text-center text-white">
+                            <div class="text-4xl mb-2">🆔</div>
+                            <div class="font-semibold">ID Cards</div>
+                        </div>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-2">ID Cards & Certificates</h3>
+                    <p class="text-sm text-gray-600">Professional ID printing services</p>
+                </div>
+
+                <div class="gallery-item bg-gradient-to-br from-purple-100 to-purple-200 rounded-lg p-6 cursor-pointer hover:shadow-lg transition-shadow" data-category="printing" onclick="openModal('Photo Prints', 'Crystal clear photo printing in various sizes with vibrant colors.')">
+                    <div class="bg-gradient-to-br from-purple-400 to-purple-600 h-48 rounded-lg flex items-center justify-center mb-4">
+                        <div class="text-center text-white">
+                            <div class="text-4xl mb-2">📸</div>
+                            <div class="font-semibold">Photo Prints</div>
+                        </div>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-2">Photo Prints</h3>
+                    <p class="text-sm text-gray-600">High-quality photo printing</p>
+                </div>
+
+                <div class="gallery-item bg-gradient-to-br from-green-100 to-green-200 rounded-lg p-6 cursor-pointer hover:shadow-lg transition-shadow" data-category="printing" onclick="openModal('Document Printing', 'Professional document printing with binding and lamination services.')">
+                    <div class="bg-gradient-to-br from-green-400 to-green-600 h-48 rounded-lg flex items-center justify-center mb-4">
+                        <div class="text-center text-white">
+                            <div class="text-4xl mb-2">📄</div>
+                            <div class="font-semibold">Documents</div>
+                        </div>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-2">Document Printing</h3>
+                    <p class="text-sm text-gray-600">Professional document services</p>
+                </div>
+
+                <!-- Photography Samples -->
+                <div class="gallery-item bg-gradient-to-br from-pink-100 to-pink-200 rounded-lg p-6 cursor-pointer hover:shadow-lg transition-shadow" data-category="photography" onclick="openModal('Portrait Photography', 'Professional portrait sessions capturing your best moments with artistic flair.')">
+                    <div class="bg-gradient-to-br from-pink-400 to-pink-600 h-48 rounded-lg flex items-center justify-center mb-4">
+                        <div class="text-center text-white">
+                            <div class="text-4xl mb-2">👤</div>
+                            <div class="font-semibold">Portraits</div>
+                        </div>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-2">Portrait Photography</h3>
+                    <p class="text-sm text-gray-600">Professional portrait sessions</p>
+                </div>
+
+                <div class="gallery-item bg-gradient-to-br from-red-100 to-red-200 rounded-lg p-6 cursor-pointer hover:shadow-lg transition-shadow" data-category="photography" onclick="openModal('Wedding Photography', 'Capturing your special day with beautiful, timeless wedding photography.')">
+                    <div class="bg-gradient-to-br from-red-400 to-red-600 h-48 rounded-lg flex items-center justify-center mb-4">
+                        <div class="text-center text-white">
+                            <div class="text-4xl mb-2">💒</div>
+                            <div class="font-semibold">Weddings</div>
+                        </div>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-2">Wedding Photography</h3>
+                    <p class="text-sm text-gray-600">Beautiful wedding moments</p>
+                </div>
+
+                <div class="gallery-item bg-gradient-to-br from-orange-100 to-orange-200 rounded-lg p-6 cursor-pointer hover:shadow-lg transition-shadow" data-category="photography" onclick="openModal('Event Photography', 'Dynamic event coverage capturing all the important moments and emotions.')">
+                    <div class="bg-gradient-to-br from-orange-400 to-orange-600 h-48 rounded-lg flex items-center justify-center mb-4">
+                        <div class="text-center text-white">
+                            <div class="text-4xl mb-2">🎉</div>
+                            <div class="font-semibold">Events</div>
+                        </div>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-2">Event Photography</h3>
+                    <p class="text-sm text-gray-600">Complete event coverage</p>
+                </div>
+
+                <!-- Design Samples -->
+                <div class="gallery-item bg-gradient-to-br from-indigo-100 to-indigo-200 rounded-lg p-6 cursor-pointer hover:shadow-lg transition-shadow" data-category="design" onclick="openModal('Graphic Design', 'Creative graphic design solutions for branding, marketing, and promotional materials.')">
+                    <div class="bg-gradient-to-br from-indigo-400 to-indigo-600 h-48 rounded-lg flex items-center justify-center mb-4">
+                        <div class="text-center text-white">
+                            <div class="text-4xl mb-2">🎨</div>
+                            <div class="font-semibold">Graphics</div>
+                        </div>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-2">Graphic Design</h3>
+                    <p class="text-sm text-gray-600">Creative design solutions</p>
+                </div>
+
+                <div class="gallery-item bg-gradient-to-br from-teal-100 to-teal-200 rounded-lg p-6 cursor-pointer hover:shadow-lg transition-shadow" data-category="design" onclick="openModal('Print Design Package', 'Comprehensive print design including brochures, flyers, business cards, and more.')">
+                    <div class="bg-gradient-to-br from-teal-400 to-teal-600 h-48 rounded-lg flex items-center justify-center mb-4">
+                        <div class="text-center text-white">
+                            <div class="text-4xl mb-2">📋</div>
+                            <div class="font-semibold">Print Design</div>
+                        </div>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-2">Print Design Package</h3>
+                    <p class="text-sm text-gray-600">Complete print solutions</p>
+                </div>
+
+                <div class="gallery-item bg-gradient-to-br from-yellow-100 to-yellow-200 rounded-lg p-6 cursor-pointer hover:shadow-lg transition-shadow" data-category="design" onclick="openModal('Logo Design', 'Professional logo design and branding services for businesses and organizations.')">
+                    <div class="bg-gradient-to-br from-yellow-400 to-yellow-600 h-48 rounded-lg flex items-center justify-center mb-4">
+                        <div class="text-center text-white">
+                            <div class="text-4xl mb-2">⭐</div>
+                            <div class="font-semibold">Logos</div>
+                        </div>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-2">Logo Design</h3>
+                    <p class="text-sm text-gray-600">Professional branding</p>
+                </div>
+
+                <!-- Event Samples -->
+                <div class="gallery-item bg-gradient-to-br from-cyan-100 to-cyan-200 rounded-lg p-6 cursor-pointer hover:shadow-lg transition-shadow" data-category="events" onclick="openModal('Corporate Events', 'Professional coverage of corporate events, conferences, and business gatherings.')">
+                    <div class="bg-gradient-to-br from-cyan-400 to-cyan-600 h-48 rounded-lg flex items-center justify-center mb-4">
+                        <div class="text-center text-white">
+                            <div class="text-4xl mb-2">🏢</div>
+                            <div class="font-semibold">Corporate</div>
+                        </div>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-2">Corporate Events</h3>
+                    <p class="text-sm text-gray-600">Professional business coverage</p>
+                </div>
+
+                <div class="gallery-item bg-gradient-to-br from-violet-100 to-violet-200 rounded-lg p-6 cursor-pointer hover:shadow-lg transition-shadow" data-category="events" onclick="openModal('Birthday Celebrations', 'Fun and memorable birthday party photography capturing all the joy and excitement.')">
+                    <div class="bg-gradient-to-br from-violet-400 to-violet-600 h-48 rounded-lg flex items-center justify-center mb-4">
+                        <div class="text-center text-white">
+                            <div class="text-4xl mb-2">🎂</div>
+                            <div class="font-semibold">Birthdays</div>
+                        </div>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-2">Birthday Celebrations</h3>
+                    <p class="text-sm text-gray-600">Memorable party moments</p>
+                </div>
+
+                <div class="gallery-item bg-gradient-to-br from-rose-100 to-rose-200 rounded-lg p-6 cursor-pointer hover:shadow-lg transition-shadow" data-category="events" onclick="openModal('Graduation Ceremonies', 'Capturing the pride and achievement of graduation day with professional ceremony coverage.')">
+                    <div class="bg-gradient-to-br from-rose-400 to-rose-600 h-48 rounded-lg flex items-center justify-center mb-4">
+                        <div class="text-center text-white">
+                            <div class="text-4xl mb-2">🎓</div>
+                            <div class="font-semibold">Graduations</div>
+                        </div>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-2">Graduation Ceremonies</h3>
+                    <p class="text-sm text-gray-600">Achievement celebrations</p>
+                </div>
+            </div>
+
+            <!-- Client Testimonials -->
+            <div class="mt-12 bg-gray-50 rounded-lg p-8">
+                <h3 class="text-2xl font-semibold text-center mb-8">Client Testimonials</h3>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="bg-white rounded-lg p-6 shadow-sm">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center text-white font-bold">M</div>
+                            <div class="ml-3">
+                                <div class="font-semibold">Maria Santos</div>
+                                <div class="text-sm text-gray-600">Wedding Client</div>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 italic">"Amazing wedding photography! Jorenz captured every precious moment beautifully. Highly recommended!"</p>
+                        <div class="flex text-yellow-400 mt-3">⭐⭐⭐⭐⭐</div>
+                    </div>
+
+                    <div class="bg-white rounded-lg p-6 shadow-sm">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center text-white font-bold">J</div>
+                            <div class="ml-3">
+                                <div class="font-semibold">John Dela Cruz</div>
+                                <div class="text-sm text-gray-600">Business Owner</div>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 italic">"Excellent printing quality and fast service. Perfect for all our business needs. Great value for money!"</p>
+                        <div class="flex text-yellow-400 mt-3">⭐⭐⭐⭐⭐</div>
+                    </div>
+
+                    <div class="bg-white rounded-lg p-6 shadow-sm">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-purple-500 rounded-full flex items-center justify-center text-white font-bold">A</div>
+                            <div class="ml-3">
+                                <div class="font-semibold">Anna Reyes</div>
+                                <div class="text-sm text-gray-600">Event Organizer</div>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 italic">"Professional event coverage and beautiful design work. Always delivers on time with exceptional quality!"</p>
+                        <div class="flex text-yellow-400 mt-3">⭐⭐⭐⭐⭐</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Calendar Section -->
+        <section id="calendar-section" class="section-content bg-white rounded-lg shadow-lg p-8 mb-8 hidden">
+            <h2 class="text-3xl font-bold text-center mb-8">Calendar & Holidays</h2>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Calendar -->
+                <div class="bg-blue-50 rounded-lg p-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <button onclick="changeMonth(-1)" class="bg-blue-600 text-white px-3 py-1 rounded hover:bg-blue-700">←</button>
+                        <h3 id="calendar-month" class="text-xl font-semibold"></h3>
+                        <button onclick="changeMonth(1)" class="bg-blue-600 text-white px-3 py-1 rounded hover:bg-blue-700">→</button>
+                    </div>
+                    <div class="grid grid-cols-7 gap-1 text-center">
+                        <div class="font-semibold p-2">Sun</div>
+                        <div class="font-semibold p-2">Mon</div>
+                        <div class="font-semibold p-2">Tue</div>
+                        <div class="font-semibold p-2">Wed</div>
+                        <div class="font-semibold p-2">Thu</div>
+                        <div class="font-semibold p-2">Fri</div>
+                        <div class="font-semibold p-2">Sat</div>
+                    </div>
+                    <div id="calendar-days" class="grid grid-cols-7 gap-1 text-center"></div>
+                </div>
+
+                <!-- Holidays -->
+                <div class="bg-red-50 rounded-lg p-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 id="holidays-title" class="text-xl font-semibold text-red-800">Philippine Holidays</h3>
+                        <div class="flex space-x-2">
+                            <button onclick="changeHolidayYear(-1)" class="bg-red-600 text-white px-2 py-1 rounded text-sm hover:bg-red-700">←</button>
+                            <span id="holiday-year" class="font-semibold text-red-800"></span>
+                            <button onclick="changeHolidayYear(1)" class="bg-red-600 text-white px-2 py-1 rounded text-sm hover:bg-red-700">→</button>
+                        </div>
+                    </div>
+                    <div id="holidays-list" class="space-y-2 max-h-80 overflow-y-auto"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Appointment Booking Modal -->
+        <div id="appointment-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50">
+            <div class="flex items-center justify-center min-h-screen p-4">
+                <div class="bg-white rounded-lg p-6 w-full max-w-md">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-xl font-semibold">Book Appointment</h3>
+                        <button onclick="closeAppointment()" class="text-gray-500 hover:text-gray-700">✕</button>
+                    </div>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Select Date:</label>
+                            <input type="date" id="appointment-date" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Select Time:</label>
+                            <select id="appointment-time" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400">
+                                <option value="">Choose time...</option>
+                                <option value="09:00">9:00 AM</option>
+                                <option value="10:00">10:00 AM</option>
+                                <option value="11:00">11:00 AM</option>
+                                <option value="13:00">1:00 PM</option>
+                                <option value="14:00">2:00 PM</option>
+                                <option value="15:00">3:00 PM</option>
+                                <option value="16:00">4:00 PM</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Service Type:</label>
+                            <select id="appointment-service" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400">
+                                <option value="">Select service...</option>
+                                <option value="ID Services">ID Services</option>
+                                <option value="Photo Print">Photo Print</option>
+                                <option value="Document Services">Document Services</option>
+                                <option value="Consultation">General Consultation</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Your Name:</label>
+                            <input type="text" id="appointment-name" placeholder="Enter your full name" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Contact Number:</label>
+                            <input type="tel" id="appointment-phone" placeholder="09XX XXX XXXX" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Additional Notes (Optional):</label>
+                            <textarea id="appointment-notes" placeholder="Any special requirements or notes..." class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400 h-20 resize-none"></textarea>
+                        </div>
+                    </div>
+                    <div class="mt-6">
+                        <button onclick="confirmAppointment()" class="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                            Confirm Appointment
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Gallery Modal -->
+        <div id="gallery-modal" class="fixed inset-0 bg-black bg-opacity-75 hidden z-50">
+            <div class="flex items-center justify-center min-h-screen p-4">
+                <div class="bg-white rounded-lg p-6 w-full max-w-2xl">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 id="modal-title" class="text-2xl font-semibold"></h3>
+                        <button onclick="closeModal()" class="text-gray-500 hover:text-gray-700 text-2xl">✕</button>
+                    </div>
+                    <div class="mb-6">
+                        <div id="modal-image" class="bg-gradient-to-br from-gray-200 to-gray-300 h-64 rounded-lg flex items-center justify-center mb-4">
+                            <div class="text-center text-gray-600">
+                                <div class="text-6xl mb-2">📷</div>
+                                <div class="font-semibold">Sample Work</div>
+                            </div>
+                        </div>
+                        <p id="modal-description" class="text-gray-700 leading-relaxed"></p>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <div class="text-sm text-gray-500">
+                            Click on other gallery items to view more samples
+                        </div>
+                        <button onclick="closeModal()" class="bg-pink-600 text-white px-6 py-2 rounded-lg hover:bg-pink-700 transition-colors">
+                            Close
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cart Modal -->
+        <div id="cart-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50">
+            <div class="flex items-center justify-center min-h-screen p-4">
+                <div class="bg-white rounded-lg p-6 w-full max-w-md">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-xl font-semibold">Shopping Cart</h3>
+                        <button onclick="closeCart()" class="text-gray-500 hover:text-gray-700">✕</button>
+                    </div>
+                    <div id="cart-items" class="space-y-3 mb-4 max-h-60 overflow-y-auto"></div>
+                    <div class="border-t pt-4">
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="font-semibold">Total:</span>
+                            <span id="cart-total" class="font-bold text-lg">₱0</span>
+                        </div>
+                        <button onclick="bookAppointment()" class="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition-colors mb-2">
+                            Book Appointment
+                        </button>
+                        <button onclick="checkout()" class="w-full bg-green-600 text-white py-2 rounded-lg hover:bg-green-700 transition-colors">
+                            Checkout
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer-bg text-white py-8">
+        <div class="container mx-auto px-4">
+            <!-- Logo Section -->
+            <div class="flex justify-center items-center space-x-8 mb-8 pb-6 border-b border-gray-600">
+                <div class="flex items-center space-x-3">
+                    <img src="D:/Colorful Printing and Digital Shop Logo.jpg" alt="JMB Printing Services" class="w-16 h-16 rounded-full object-cover opacity-80 hover:opacity-100 transition-opacity border-2 border-white/30">
+                    <div class="text-center">
+                        <div class="text-sm font-semibold">JMB Printing</div>
+                        <div class="text-xs text-gray-300">Services</div>
+                    </div>
+                </div>
+                <div class="w-px h-12 bg-gray-600"></div>
+                <div class="flex items-center space-x-3">
+                    <img src="D:/ChatGPT Image Aug 2, 2025, 11_10_22 AM.png" alt="Studio Production" class="w-16 h-16 rounded-full object-cover opacity-80 hover:opacity-100 transition-opacity border-2 border-white/30">
+                    <div class="text-center">
+                        <div class="text-sm font-semibold">Studio</div>
+                        <div class="text-xs text-gray-300">Production</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-xl font-semibold mb-4">DONATO WEBPAGE</h3>
+                    <p class="text-gray-300">Your one-stop solution for printing services and studio production needs.</p>
+                </div>
+                <div>
+                    <h3 class="text-xl font-semibold mb-4">Quick Links</h3>
+                    <div class="space-y-2">
+                        <button onclick="showSection('jmb')" class="block text-gray-300 hover:text-white">JMB Printing Services</button>
+                        <button onclick="showSection('studio')" class="block text-gray-300 hover:text-white">Studio Production</button>
+                        <button onclick="showSection('gallery')" class="block text-gray-300 hover:text-white">Gallery</button>
+                        <button onclick="showSection('calendar')" class="block text-gray-300 hover:text-white">Calendar</button>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-xl font-semibold mb-4">Latest Activity</h3>
+                    <div class="space-y-2 text-sm text-gray-300">
+                        <p>📢 New photo printing packages available!</p>
+                        <p>🎉 Grand opening discount - 10% off all services</p>
+                        <p>📱 Follow us on Facebook for updates</p>
+                        <a href="https://web.facebook.com/profile.php?id=" target="_blank" class="text-blue-400 hover:underline">Visit our Facebook Pages</a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-600 mt-8 pt-8 text-center">
+                <p>&copy; 2025 DONATO WEBPAGE. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Global variables
+        let cart = [];
+        let currentMonth = new Date().getMonth();
+        let currentYear = new Date().getFullYear();
+        let holidayYear = new Date().getFullYear();
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            updateTime();
+            setInterval(updateTime, 1000);
+            generateCalendar();
+            generateHolidays();
+            showSection('jmb');
+        });
+
+        // Time functions
+        function updateTime() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('en-PH', {
+                timeZone: 'Asia/Manila',
+                hour12: true,
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            });
+            document.getElementById('current-time').textContent = timeString;
+        }
+
+        // Section navigation
+        function showSection(section) {
+            const sections = ['jmb-section', 'studio-section', 'gallery-section', 'calendar-section'];
+            sections.forEach(s => {
+                document.getElementById(s).classList.add('hidden');
+            });
+            document.getElementById(section + '-section').classList.remove('hidden');
+            
+            // Update nav buttons
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('ring-2', 'ring-white');
+            });
+            event.target.classList.add('ring-2', 'ring-white');
+        }
+
+        // Appointment booking functions
+        function bookAppointment() {
+            if (cart.length === 0) {
+                alert('Please add items to your cart before booking an appointment.');
+                return;
+            }
+            
+            // Set minimum date to today
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('appointment-date').setAttribute('min', today);
+            
+            document.getElementById('appointment-modal').classList.remove('hidden');
+        }
+
+        function closeAppointment() {
+            document.getElementById('appointment-modal').classList.add('hidden');
+            // Clear form
+            document.getElementById('appointment-date').value = '';
+            document.getElementById('appointment-time').value = '';
+            document.getElementById('appointment-service').value = '';
+            document.getElementById('appointment-name').value = '';
+            document.getElementById('appointment-phone').value = '';
+            document.getElementById('appointment-notes').value = '';
+        }
+
+        function confirmAppointment() {
+            const date = document.getElementById('appointment-date').value;
+            const time = document.getElementById('appointment-time').value;
+            const service = document.getElementById('appointment-service').value;
+            const name = document.getElementById('appointment-name').value;
+            const phone = document.getElementById('appointment-phone').value;
+            const notes = document.getElementById('appointment-notes').value;
+
+            // Validation
+            if (!date || !time || !service || !name || !phone) {
+                alert('Please fill in all required fields.');
+                return;
+            }
+
+            // Phone number validation (basic)
+            const phoneRegex = /^09\d{9}$/;
+            if (!phoneRegex.test(phone.replace(/\s/g, ''))) {
+                alert('Please enter a valid Philippine mobile number (09XXXXXXXXX).');
+                return;
+            }
+
+            // Format date for display
+            const appointmentDate = new Date(date);
+            const formattedDate = appointmentDate.toLocaleDateString('en-PH', {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+
+            // Convert 24-hour time to 12-hour format
+            const timeObj = new Date(`2000-01-01T${time}:00`);
+            const formattedTime = timeObj.toLocaleTimeString('en-PH', {
+                hour: 'numeric',
+                minute: '2-digit',
+                hour12: true
+            });
+
+            // Calculate total from cart
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+
+            // Create appointment summary
+            let cartSummary = cart.map(item => `${item.name} (₱${item.price} x ${item.quantity})`).join('\n');
+
+            const appointmentSummary = `
+APPOINTMENT CONFIRMED!
+
+Customer: ${name}
+Phone: ${phone}
+Date: ${formattedDate}
+Time: ${formattedTime}
+Service: ${service}
+
+Items Ordered:
+${cartSummary}
+
+Total Amount: ₱${total}
+
+${notes ? `Notes: ${notes}` : ''}
+
+Thank you for booking with JMB Printing Services!
+We will contact you to confirm your appointment.
+            `;
+
+            alert(appointmentSummary);
+
+            // Clear cart and close modals
+            cart = [];
+            updateCartDisplay();
+            closeAppointment();
+            closeCart();
+        }
+
+        // Cart functions
+        function addToCart(item, price) {
+            const existingItem = cart.find(cartItem => cartItem.name === item);
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ name: item, price: price, quantity: 1 });
+            }
+            updateCartDisplay();
+            
+            // Add animation to cart count
+            const cartCount = document.getElementById('cart-count');
+            cartCount.classList.add('cart-count');
+            setTimeout(() => cartCount.classList.remove('cart-count'), 500);
+        }
+
+        function updateCartDisplay() {
+            const cartCount = document.getElementById('cart-count');
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCount.textContent = totalItems;
+        }
+
+        function showCart() {
+            const modal = document.getElementById('cart-modal');
+            const cartItems = document.getElementById('cart-items');
+            const cartTotal = document.getElementById('cart-total');
+            
+            cartItems.innerHTML = '';
+            let total = 0;
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p class="text-gray-500 text-center">Your cart is empty</p>';
+            } else {
+                cart.forEach((item, index) => {
+                    const itemTotal = item.price * item.quantity;
+                    total += itemTotal;
+                    
+                    cartItems.innerHTML += `
+                        <div class="flex justify-between items-center bg-gray-50 p-3 rounded">
+                            <div>
+                                <div class="font-medium">${item.name}</div>
+                                <div class="text-sm text-gray-600">₱${item.price} x ${item.quantity}</div>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <span class="font-semibold">₱${itemTotal}</span>
+                                <button onclick="removeFromCart(${index})" class="text-red-500 hover:text-red-700">🗑️</button>
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+            
+            cartTotal.textContent = `₱${total}`;
+            modal.classList.remove('hidden');
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartDisplay();
+            showCart();
+        }
+
+        function closeCart() {
+            document.getElementById('cart-modal').classList.add('hidden');
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                alert('Your cart is empty!');
+                return;
+            }
+            
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            
+            // Create detailed payment information
+            let cartSummary = cart.map(item => `${item.name} (₱${item.price} x ${item.quantity} = ₱${item.price * item.quantity})`).join('\n');
+            
+            const paymentInfo = `
+🛒 ORDER SUMMARY
+${cartSummary}
+
+💰 TOTAL AMOUNT: ₱${total}
+
+💳 PAYMENT OPTIONS:
+
+📱 GCASH PAYMENT:
+• Name: Jorenz M. Balbuena
+• Number: 09931109148
+• Amount: ₱${total}
+
+🏦 BPI BANK TRANSFER:
+• Account Name: Jorenz M. Balbuena
+• Account Number: 0909317916
+• Amount: ₱${total}
+
+📋 PAYMENT INSTRUCTIONS:
+1. Send payment using GCash or BPI
+2. Take a screenshot of your payment
+3. Send the screenshot to: 09931109148
+4. Include your order details in the message
+
+Thank you for choosing JMB Printing Services!
+We will process your order once payment is confirmed.
+            `;
+
+            alert(paymentInfo);
+            cart = [];
+            updateCartDisplay();
+            closeCart();
+        }
+
+        // Calendar functions
+        function generateCalendar() {
+            const monthNames = ["January", "February", "March", "April", "May", "June",
+                "July", "August", "September", "October", "November", "December"];
+            
+            document.getElementById('calendar-month').textContent = `${monthNames[currentMonth]} ${currentYear}`;
+            
+            const firstDay = new Date(currentYear, currentMonth, 1).getDay();
+            const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+            
+            const calendarDays = document.getElementById('calendar-days');
+            calendarDays.innerHTML = '';
+            
+            // Empty cells for days before the first day of the month
+            for (let i = 0; i < firstDay; i++) {
+                calendarDays.innerHTML += '<div class="p-2"></div>';
+            }
+            
+            // Days of the month
+            for (let day = 1; day <= daysInMonth; day++) {
+                const today = new Date();
+                const isToday = day === today.getDate() && currentMonth === today.getMonth() && currentYear === today.getFullYear();
+                const dayClass = isToday ? 'bg-blue-600 text-white' : 'hover:bg-blue-100';
+                
+                calendarDays.innerHTML += `<div class="p-2 rounded cursor-pointer ${dayClass}">${day}</div>`;
+            }
+        }
+
+        function changeMonth(direction) {
+            currentMonth += direction;
+            if (currentMonth > 11) {
+                currentMonth = 0;
+                currentYear++;
+            } else if (currentMonth < 0) {
+                currentMonth = 11;
+                currentYear--;
+            }
+            generateCalendar();
+        }
+
+        // Holiday functions
+        function calculateEaster(year) {
+            // Algorithm to calculate Easter Sunday
+            const a = year % 19;
+            const b = Math.floor(year / 100);
+            const c = year % 100;
+            const d = Math.floor(b / 4);
+            const e = b % 4;
+            const f = Math.floor((b + 8) / 25);
+            const g = Math.floor((b - f + 1) / 3);
+            const h = (19 * a + b - d - g + 15) % 30;
+            const i = Math.floor(c / 4);
+            const k = c % 4;
+            const l = (32 + 2 * e + 2 * i - h - k) % 7;
+            const m = Math.floor((a + 11 * h + 22 * l) / 451);
+            const month = Math.floor((h + l - 7 * m + 114) / 31);
+            const day = ((h + l - 7 * m + 114) % 31) + 1;
+            return new Date(year, month - 1, day);
+        }
+
+        function getPhilippineHolidays(year) {
+            const easter = calculateEaster(year);
+            const maundyThursday = new Date(easter);
+            maundyThursday.setDate(easter.getDate() - 3);
+            const goodFriday = new Date(easter);
+            goodFriday.setDate(easter.getDate() - 2);
+            
+            // Get last Monday of August for National Heroes Day
+            const lastMondayAugust = new Date(year, 7, 31); // August 31
+            while (lastMondayAugust.getDay() !== 1) {
+                lastMondayAugust.setDate(lastMondayAugust.getDate() - 1);
+            }
+
+            const holidays = [
+                { name: "New Year's Day", date: new Date(year, 0, 1), type: "regular" },
+                { name: "People Power Anniversary", date: new Date(year, 1, 25), type: "special" },
+                { name: "Maundy Thursday", date: maundyThursday, type: "regular" },
+                { name: "Good Friday", date: goodFriday, type: "regular" },
+                { name: "Araw ng Kagitingan", date: new Date(year, 3, 9), type: "regular" },
+                { name: "Labor Day", date: new Date(year, 4, 1), type: "regular" },
+                { name: "Independence Day", date: new Date(year, 5, 12), type: "regular" },
+                { name: "National Heroes Day", date: lastMondayAugust, type: "regular" },
+                { name: "All Saints' Day", date: new Date(year, 10, 1), type: "special" },
+                { name: "Bonifacio Day", date: new Date(year, 10, 30), type: "regular" },
+                { name: "Christmas Day", date: new Date(year, 11, 25), type: "regular" },
+                { name: "Rizal Day", date: new Date(year, 11, 30), type: "regular" }
+            ];
+
+            // Sort holidays by date
+            holidays.sort((a, b) => a.date - b.date);
+            return holidays;
+        }
+
+        function generateHolidays() {
+            const holidays = getPhilippineHolidays(holidayYear);
+            const holidaysList = document.getElementById('holidays-list');
+            const holidayYearSpan = document.getElementById('holiday-year');
+            
+            holidayYearSpan.textContent = holidayYear;
+            holidaysList.innerHTML = '';
+
+            holidays.forEach((holiday, index) => {
+                const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
+                    "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+                
+                const dateStr = `${monthNames[holiday.date.getMonth()]} ${holiday.date.getDate()}`;
+                const typeColor = holiday.type === 'regular' ? 'text-red-600' : 'text-orange-600';
+                const borderClass = index === holidays.length - 1 ? '' : 'border-b border-red-200';
+                
+                holidaysList.innerHTML += `
+                    <div class="flex justify-between items-center py-2 ${borderClass}">
+                        <span class="font-medium">${holiday.name}</span>
+                        <span class="text-sm ${typeColor}">${dateStr}</span>
+                    </div>
+                `;
+            });
+        }
+
+        function changeHolidayYear(direction) {
+            holidayYear += direction;
+            generateHolidays();
+        }
+
+        // Gallery functions
+        function filterGallery(category) {
+            const items = document.querySelectorAll('.gallery-item');
+            const buttons = document.querySelectorAll('.gallery-filter-btn');
+            
+            // Update button styles
+            buttons.forEach(btn => {
+                if (btn.dataset.category === category) {
+                    btn.classList.remove('bg-gray-200', 'text-gray-700');
+                    btn.classList.add('bg-pink-600', 'text-white');
+                } else {
+                    btn.classList.remove('bg-pink-600', 'text-white');
+                    btn.classList.add('bg-gray-200', 'text-gray-700');
+                }
+            });
+            
+            // Filter items
+            items.forEach(item => {
+                if (category === 'all' || item.dataset.category === category) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        function openModal(title, description) {
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-description').textContent = description;
+            document.getElementById('gallery-modal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('gallery-modal').classList.add('hidden');
+        }
+
+        // Search functionality
+        document.getElementById('searchInput').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            // This would implement search functionality across services
+            console.log('Searching for:', searchTerm);
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9693e18462076e7c',t:'MTc1NDIwMzgyOC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
